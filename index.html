@@ -2687,6 +2687,22 @@
                 display: none;
             }
         }
+
+        /* 帮助页面样式 */
+        .help-content { padding: 6px 4px; }
+        .help-intro { color: var(--text-secondary); font-size: 14px; line-height: 1.7; margin-bottom: 16px; }
+        .help-section { border: 1px solid var(--border-color); border-radius: 12px; margin-bottom: 12px; background: var(--card-bg); overflow: hidden; }
+        .help-section > summary { list-style: none; cursor: pointer; padding: 14px 18px; font-weight: 600; display: flex; align-items: center; gap: 8px; user-select: none; }
+        .help-section > summary::-webkit-details-marker { display: none; }
+        .help-section > summary i { color: var(--text-secondary); }
+        .help-section[open] > summary { border-bottom: 1px solid var(--border-color); }
+        .help-section-body { padding: 14px 18px; }
+        .help-item { margin-bottom: 14px; }
+        .help-item:last-child { margin-bottom: 0; }
+        .help-item-title { font-weight: 600; margin-bottom: 4px; }
+        .help-item-desc { color: var(--text-secondary); font-size: 14px; line-height: 1.7; }
+        .help-list { margin: 6px 0 0 18px; padding: 0; color: var(--text-secondary); font-size: 14px; line-height: 1.8; }
+        .help-note { margin-top: 10px; padding: 10px 12px; background: var(--bg-secondary); border-left: 3px solid var(--border-color); border-radius: 8px; color: var(--text-secondary); font-size: 13px; line-height: 1.6; }
     </style>
 </head>
 <body>
@@ -2762,6 +2778,10 @@
                 <a href="#" class="menu-item" onclick="showSettings()">
                     <i class="fas fa-cog"></i>
                     <span>设置</span>
+                </a>
+                <a href="#" class="menu-item" onclick="showPage('help')">
+                    <i class="fas fa-question-circle"></i>
+                    <span>帮助</span>
                 </a>
             </div>
         </div>
@@ -2905,9 +2925,9 @@
                         <div class="home-stat-label">工具</div>
                     </div>
                     <div class="home-stat-item">
-                        <i class="fas fa-star home-stat-icon"></i>
-                        <div class="home-stat-value" id="homeStarCount">0</div>
-                        <div class="home-stat-label">星标</div>
+                        <i class="fas fa-bolt home-stat-icon"></i>
+                        <div class="home-stat-value" id="homeMomentCount">0</div>
+                        <div class="home-stat-label">动态</div>
                     </div>
                 </div>
             </div>
@@ -3118,10 +3138,145 @@
                             <button class="btn" style="width: auto; padding: 8px 16px; background: var(--danger-color); color: white;" onclick="clearCache()">清除</button>
                         </div>
                     </div>
+                    <div class="settings-item">
+                        <div class="settings-info">
+                            <div class="settings-title">数据备份</div>
+                            <div class="settings-desc">导出/复制笔记、动态、项目、工具、置顶数据</div>
+                        </div>
+                        <div class="settings-action" style="display: flex; gap: 6px;">
+                            <button class="btn btn-primary" style="width: auto; padding: 8px 16px;" onclick="exportData()">导出</button>
+                            <button class="btn btn-secondary" style="width: auto; padding: 8px 16px;" onclick="copyData()">复制</button>
+                        </div>
+                    </div>
+                    <div class="settings-item">
+                        <div class="settings-info">
+                            <div class="settings-title">导入数据</div>
+                            <div class="settings-desc">从JSON备份恢复本地数据</div>
+                        </div>
+                        <div class="settings-action">
+                            <button class="btn" style="width: auto; padding: 8px 16px;" onclick="importData()">导入</button>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
 
+
+        <!-- 帮助页面 -->
+        <div class="page" id="help">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">
+                        <i class="fas fa-question-circle"></i>
+                        帮助中心
+                    </div>
+                </div>
+                <div class="help-content">
+                    <div class="help-intro">
+                        这里整理了本站所有功能说明和常用操作流程。点击分类标题可以展开/收起。
+                    </div>
+
+                    <details class="help-section" open>
+                        <summary><i class="fas fa-compass"></i>功能使用</summary>
+                        <div class="help-section-body">
+                            <div class="help-item">
+                                <div class="help-item-title">首页</div>
+                                <div class="help-item-desc">展示最新动态、内容统计、每日一言和 GitHub 统计。最新动态默认只显示前 3 条，可点击“展开全部”查看全部动态。</div>
+                            </div>
+                            <div class="help-item">
+                                <div class="help-item-title">笔记 / 项目 / 工具</div>
+                                <div class="help-item-desc">三个内容页分别管理你的笔记、项目、工具卡片，支持按分类浏览和查看详情。</div>
+                            </div>
+                            <div class="help-item">
+                                <div class="help-item-title">编辑空间</div>
+                                <div class="help-item-desc">集中管理所有内容：可以新增 / 编辑 / 删除笔记、动态、项目、工具；支持分类、置顶、自定义排序、星标等功能。</div>
+                            </div>
+                            <div class="help-item">
+                                <div class="help-item-title">设置</div>
+                                <div class="help-item-desc">切换深色模式、进入编辑空间、清除缓存、数据备份、导入数据。</div>
+                            </div>
+                        </div>
+                    </details>
+
+                    <details class="help-section">
+                        <summary><i class="fas fa-database"></i>数据管理</summary>
+                        <div class="help-section-body">
+                            <div class="help-item">
+                                <div class="help-item-title">数据保存在哪里？</div>
+                                <div class="help-item-desc">本站所有内容默认保存在当前浏览器的 localStorage 中，不会自动上传到服务器或 GitHub。</div>
+                            </div>
+                            <div class="help-item">
+                                <div class="help-item-title">数据备份</div>
+                                <div class="help-item-desc">把笔记、动态、项目、工具、置顶、排序、GitHub 统计缓存打包成一个 JSON 文件。</div>
+                                <ul class="help-list">
+                                    <li><strong>导出</strong>：生成 <code>.json</code> 文件并保存到设备，适合长期保存和分享。</li>
+                                    <li><strong>复制</strong>：把 JSON 内容复制到剪贴板，适合直接粘贴到对话或备忘录。</li>
+                                </ul>
+                            </div>
+                            <div class="help-item">
+                                <div class="help-item-title">导入数据</div>
+                                <div class="help-item-desc">选择 JSON 备份文件恢复到本地。导入是覆盖式恢复，导入前请先备份当前数据。</div>
+                            </div>
+                            <div class="help-item">
+                                <div class="help-item-title">清除缓存</div>
+                                <div class="help-item-desc">清空当前浏览器中保存的全部本地数据，操作不可恢复。执行前务必先做一次数据备份。</div>
+                            </div>
+                            <div class="help-note">
+                                常用更新流程：编辑内容 → 设置 → 数据备份 → 导出 → 将导出的 JSON 内容替换到仓库 data.json → 推送到 GitHub。
+                            </div>
+                        </div>
+                    </details>
+
+                    <details class="help-section">
+                        <summary><i class="fas fa-cloud-upload-alt"></i>GitHub 数据同步（data.json 方案）</summary>
+                        <div class="help-section-body">
+                            <div class="help-item">
+                                <div class="help-item-title">原理</div>
+                                <div class="help-item-desc">在 GitHub 仓库中放置一个 <code>data.json</code> 备份文件。页面加载时会尝试读取它：全新访客（本地没有数据）会自动载入该文件里的内容，因此 GitHub Pages 上的访客能看到你发布的数据。</div>
+                            </div>
+                            <div class="help-item">
+                                <div class="help-item-title">更新步骤</div>
+                                <ul class="help-list">
+                                    <li>1. 在“编辑空间”中修改笔记、动态、项目或工具。</li>
+                                    <li>2. 进入“设置 → 数据备份 → 导出”，得到 JSON 备份文件。</li>
+                                    <li>3. 把备份文件中的内容保存为仓库根目录的 <code>data.json</code>（保留原来的 <code>app</code>、<code>version</code>、<code>data</code> 结构）。</li>
+                                    <li>4. 将 <code>data.json</code> 和 <code>index.html</code> 一起提交并推送到 GitHub。</li>
+                                </ul>
+                            </div>
+                            <div class="help-item">
+                                <div class="help-item-title">数据优先级</div>
+                                <div class="help-item-desc">如果当前浏览器本地已有数据，会优先使用本地数据，避免覆盖你尚未导出的编辑；只有本地没有内容时，才会自动载入 data.json。</div>
+                            </div>
+                            <div class="help-note">
+                                如果希望强制以 data.json 为准：先执行“清除缓存”再刷新页面，或使用“导入数据”选择 data.json 文件。
+                            </div>
+                        </div>
+                    </details>
+
+                    <details class="help-section">
+                        <summary><i class="fas fa-question-circle"></i>常见问题</summary>
+                        <div class="help-section-body">
+                            <div class="help-item">
+                                <div class="help-item-title">为什么上传到 GitHub 后别人看不到我的动态？</div>
+                                <div class="help-item-desc">因为数据存储在各自浏览器的 localStorage 中，属于本地数据，不会随 HTML 文件共享。使用 data.json 方案即可解决。</div>
+                            </div>
+                            <div class="help-item">
+                                <div class="help-item-title">换了设备 / 浏览器后数据不见了？</div>
+                                <div class="help-item-desc">使用“数据备份 → 导入”迁移数据，或确保访问的是同一个 GitHub Pages 地址且 data.json 已更新。</div>
+                            </div>
+                            <div class="help-item">
+                                <div class="help-item-title">把备份数据发给你是实时同步吗？</div>
+                                <div class="help-item-desc">不是。备份是导出那一刻的快照。你之后新增或修改的内容需要重新导出/复制后才能看到。</div>
+                            </div>
+                            <div class="help-item">
+                                <div class="help-item-title">页面没有加载 data.json 的数据？</div>
+                                <div class="help-item-desc">检查 data.json 是否在仓库根目录、JSON 是否有效、是否已经推送到 GitHub；也可以强制刷新（Ctrl+F5）清除浏览器缓存。</div>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </div>
         <!-- 编辑空间页面 -->
         <div class="page" id="editor">
             <div class="card">
@@ -3783,7 +3938,7 @@
             }
             // 每次从外部进入编辑空间都需要输入密码
             const password = await uiPrompt('请输入编辑空间密码：', '', '编辑空间验证');
-            if (false && password === 'PleasedonotuseitHaha') {
+            if (password === 'PleasedonotuseitHaha') {
                 // 密码正确后开启开发者模式标记，后续可直接进入
                 devModeSessionActive = true;
                 localStorage.removeItem('devMode');
@@ -3813,7 +3968,7 @@
             }
 
             const password = await uiPrompt('请输入密码开启开发者模式：', '', '开发者模式验证');
-            if (false && password === 'PleasedonotuseitHaha') {
+            if (password === 'PleasedonotuseitHaha') {
                 devModeSessionActive = true;
                 localStorage.removeItem('devMode');
                 updateDevModeUI();
@@ -4271,7 +4426,8 @@
                 date: date
             };
 
-            saveToLocalStorage('moments', moment);
+            saveToLocalStorage('moments', moment, true);
+            prependToCustomOrder('moments', moment.id);
             loadEditorStats();
             renderActivity();
 
@@ -4311,15 +4467,252 @@
         }
 
         // 本地存储操作
-        function saveToLocalStorage(key, data) {
-            let items = JSON.parse(localStorage.getItem(key) || '[]');
-            items.push(data);
-            localStorage.setItem(key, JSON.stringify(items));
+        function saveToLocalStorage(key, data, prepend = false) {
+            try {
+                let items = JSON.parse(localStorage.getItem(key) || '[]');
+                if (!Array.isArray(items)) items = [];
+                if (prepend) {
+                    items.unshift(data);
+                } else {
+                    items.push(data);
+                }
+                localStorage.setItem(key, JSON.stringify(items));
+            } catch (e) {
+                localStorage.setItem(key, JSON.stringify([data]));
+            }
         }
 
         function loadFromLocalStorage(key) {
-            return JSON.parse(localStorage.getItem(key) || '[]');
+            try {
+                const raw = localStorage.getItem(key);
+                if (!raw) return [];
+                const parsed = JSON.parse(raw);
+                // 强制返回数组，兼容旧版本/异常数据，避免后续渲染崩溃
+                return Array.isArray(parsed) ? parsed : [];
+            } catch (e) {
+                return [];
+            }
         }
+
+
+        // ===== 远程共享数据（data.json） =====
+        function hasLocalContent() {
+            const keys = ['notes', 'moments', 'projects', 'tools', 'pinnedItems'];
+            for (let i = 0; i < keys.length; i++) {
+                try {
+                    const raw = localStorage.getItem(keys[i]);
+                    if (raw && JSON.parse(raw) && JSON.parse(raw).length > 0) return true;
+                } catch (e) {}
+            }
+            return false;
+        }
+
+        function applySharedData(backup) {
+            const data = backup && backup.data ? backup.data : backup;
+            if (!data || typeof data !== 'object') return false;
+            const arrayKeys = ['notes', 'moments', 'projects', 'tools', 'pinnedItems'];
+            let restored = 0;
+            arrayKeys.forEach(function(key) {
+                if (Object.prototype.hasOwnProperty.call(data, key) && Array.isArray(data[key])) {
+                    localStorage.setItem(key, JSON.stringify(data[key]));
+                    restored++;
+                }
+            });
+            if (Object.prototype.hasOwnProperty.call(data, 'githubStatsCache')) {
+                if (data.githubStatsCache) localStorage.setItem('githubStatsCache', JSON.stringify(data.githubStatsCache));
+                else localStorage.removeItem('githubStatsCache');
+                restored++;
+            }
+            Object.keys(data).forEach(function(key) {
+                if (key.indexOf('sortOrder_') === 0 && Array.isArray(data[key])) {
+                    localStorage.setItem(key, JSON.stringify(data[key]));
+                    restored++;
+                }
+            });
+            return restored > 0;
+        }
+
+        async function loadSharedDataIfNeeded() {
+            try {
+                const resp = await fetch('data.json?ts=' + Date.now(), { cache: 'no-store' });
+                if (!resp.ok) return false;
+                const backup = await resp.json();
+                const data = backup && backup.data ? backup.data : backup;
+                if (!data || typeof data !== 'object') return false;
+                if (hasLocalContent()) return false;
+                const ok = applySharedData(backup);
+                if (ok) console.log('[FREEsongfu] 已从 data.json 加载共享数据');
+                return ok;
+            } catch (e) {
+                console.warn('[FREEsongfu] data.json 加载失败，使用本地数据。', e);
+                return false;
+            }
+        }
+        // ===== 数据备份 / 导入 =====
+        function collectBackupData() {
+            const data = {};
+            const arrayKeys = ['notes', 'moments', 'projects', 'tools', 'pinnedItems'];
+            arrayKeys.forEach(function(key) {
+                try {
+                    const raw = localStorage.getItem(key);
+                    data[key] = raw ? JSON.parse(raw) : [];
+                } catch (e) {
+                    data[key] = [];
+                }
+            });
+
+            // GitHub 统计缓存（非用户内容，但保留可恢复统计展示）
+            try {
+                const raw = localStorage.getItem('githubStatsCache');
+                data.githubStatsCache = raw ? JSON.parse(raw) : null;
+            } catch (e) {
+                data.githubStatsCache = null;
+            }
+
+            // 自定义排序
+            for (let i = 0; i < localStorage.length; i++) {
+                const key = localStorage.key(i);
+                if (key && key.indexOf('sortOrder_') === 0) {
+                    try {
+                        data[key] = JSON.parse(localStorage.getItem(key));
+                    } catch (e) {
+                        data[key] = [];
+                    }
+                }
+            }
+
+            return data;
+        }
+
+        function buildBackupJson() {
+            const backup = {
+                app: 'FREEsongfu Profile',
+                version: 1,
+                exportedAt: new Date().toISOString(),
+                data: collectBackupData()
+            };
+            return JSON.stringify(backup, null, 2);
+        }
+
+        function getBackupFileName() {
+            const d = new Date();
+            const pad = function(n) { return String(n).padStart(2, '0'); };
+            return 'FREEsongfu_Profile_backup_' +
+                d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + '_' +
+                pad(d.getHours()) + pad(d.getMinutes()) + pad(d.getSeconds()) + '.json';
+        }
+
+        async function exportData() {
+            try {
+                const json = buildBackupJson();
+                const blob = new Blob([json], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = getBackupFileName();
+                a.style.display = 'none';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                setTimeout(function() { URL.revokeObjectURL(url); }, 2000);
+                await uiAlert('数据备份已导出为 JSON 文件，请在下载中查看。', '导出成功');
+            } catch (e) {
+                await uiAlert('导出失败：' + e.message, '导出失败');
+            }
+        }
+
+        async function copyData() {
+            try {
+                const json = buildBackupJson();
+                let copied = false;
+                try {
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        await navigator.clipboard.writeText(json);
+                        copied = true;
+                    }
+                } catch (e) {
+                    copied = false;
+                }
+                if (!copied) {
+                    const ta = document.createElement('textarea');
+                    ta.value = json;
+                    ta.style.position = 'fixed';
+                    ta.style.opacity = '0';
+                    document.body.appendChild(ta);
+                    ta.select();
+                    copied = document.execCommand('copy');
+                    document.body.removeChild(ta);
+                }
+                if (!copied) {
+                    throw new Error('当前浏览器不支持自动复制，请使用“导出”功能保存文件。');
+                }
+                await uiAlert('备份数据已复制到剪贴板！你可以粘贴保存或发送给 AI。', '复制成功');
+            } catch (e) {
+                await uiAlert('复制失败：' + e.message, '复制失败');
+            }
+        }
+
+        function importData() {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = '.json,application/json,text/plain';
+            input.style.display = 'none';
+
+            input.onchange = async function() {
+                const file = input.files && input.files[0];
+                if (!file) return;
+
+                try {
+                    const text = await file.text();
+                    const backup = JSON.parse(text);
+                    const data = backup && backup.data ? backup.data : backup;
+
+                    const arrayKeys = ['notes', 'moments', 'projects', 'tools', 'pinnedItems'];
+                    let restored = 0;
+
+                    arrayKeys.forEach(function(key) {
+                        if (Object.prototype.hasOwnProperty.call(data, key)) {
+                            const value = Array.isArray(data[key]) ? data[key] : [];
+                            localStorage.setItem(key, JSON.stringify(value));
+                            restored++;
+                        }
+                    });
+
+                    if (Object.prototype.hasOwnProperty.call(data, 'githubStatsCache')) {
+                        if (data.githubStatsCache) {
+                            localStorage.setItem('githubStatsCache', JSON.stringify(data.githubStatsCache));
+                        } else {
+                            localStorage.removeItem('githubStatsCache');
+                        }
+                        restored++;
+                    }
+
+                    Object.keys(data).forEach(function(key) {
+                        if (key.indexOf('sortOrder_') === 0) {
+                            const value = Array.isArray(data[key]) ? data[key] : [];
+                            localStorage.setItem(key, JSON.stringify(value));
+                            restored++;
+                        }
+                    });
+
+                    if (restored === 0) {
+                        throw new Error('未找到可恢复的数据字段');
+                    }
+
+                    await uiAlert('数据导入成功！共恢复 ' + restored + ' 项数据，页面即将刷新。', '导入成功');
+                    setTimeout(function() { location.reload(); }, 800);
+                } catch (e) {
+                    await uiAlert('导入失败：' + e.message, '导入失败');
+                }
+            };
+
+            document.body.appendChild(input);
+            input.click();
+            setTimeout(function() {
+                if (input.parentNode) input.parentNode.removeChild(input);
+            }, 60000);
+        }
+
 
         // 自定义排序：读取/保存开发者拖动后的顺序
         function getCustomOrder(type) {
@@ -4333,6 +4726,16 @@
 
         function saveCustomOrder(type, order) {
             localStorage.setItem('sortOrder_' + type, JSON.stringify(order));
+        }
+        function prependToCustomOrder(type, id) {
+            try {
+                const key = 'sortOrder_' + type;
+                let order = JSON.parse(localStorage.getItem(key) || '[]');
+                if (!Array.isArray(order)) order = [];
+                order = order.filter(x => String(x) !== String(id));
+                order.unshift(String(id));
+                localStorage.setItem(key, JSON.stringify(order));
+            } catch (e) {}
         }
 
         function applyCustomSort(items, type) {
@@ -4355,7 +4758,11 @@
                 }
             });
             const rest = Object.keys(map).map(id => map[id]).sort(byTimeDesc);
-            return result.concat(rest);
+            // 未进入自定义排序的新内容（如刚发布的动态）优先显示在最上面
+            const customMaxId = custom.reduce((max, id) => Math.max(max, Number(id) || 0), 0);
+            const newRest = rest.filter(it => (Number(it.id) || 0) > customMaxId);
+            const oldRest = rest.filter(it => (Number(it.id) || 0) <= customMaxId);
+            return newRest.concat(result, oldRest);
         }
 
         function getEffectiveOrderIds(type) {
@@ -4386,20 +4793,19 @@
         // 更新首页统计
         function updateHomeStats() {
             const notes = loadFromLocalStorage('notes');
+            const moments = loadFromLocalStorage('moments');
             const projects = loadFromLocalStorage('projects');
             const tools = loadFromLocalStorage('tools');
 
             const homeNoteCount = document.getElementById('homeNoteCount');
+            const homeMomentCount = document.getElementById('homeMomentCount');
             const homeProjectCount = document.getElementById('homeProjectCount');
             const homeToolCount = document.getElementById('homeToolCount');
-            const homeStarCount = document.getElementById('homeStarCount');
 
             if (homeNoteCount) homeNoteCount.textContent = notes.length;
+            if (homeMomentCount) homeMomentCount.textContent = moments.length;
             if (homeProjectCount) homeProjectCount.textContent = projects.length;
             if (homeToolCount) homeToolCount.textContent = tools.length;
-            // 计算所有项目星标总数
-            const totalStars = projects.reduce((sum, p) => sum + (p.stars || 0), 0);
-            if (homeStarCount) homeStarCount.textContent = totalStars;
         }
 
         // 加载 GitHub 统计（公开 API，无需 Token）
@@ -6106,7 +6512,7 @@
         }
 
         // 初始化
-        document.addEventListener('DOMContentLoaded', () => {
+        document.addEventListener('DOMContentLoaded', async () => {
             // 每次进入网站默认关闭开发者模式，并清理历史持久化状态
             devModeSessionActive = false;
             localStorage.removeItem('devMode');
@@ -6125,6 +6531,7 @@
             setDailyQuote();
             cleanupEmptyData();
             clearAllTestData();
+            await loadSharedDataIfNeeded();
             initTagInputs();
             initCategoryPickers();
             renderNotes();
