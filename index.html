@@ -5778,54 +5778,9 @@
             showContentDetail(type, id, showActions);
         }
 
-        // 编辑内容：主页/内容详情弹窗中就地编辑；编辑空间内容列表沿用原有“回填发布表单”流程
+        // 编辑内容：统一使用就地编辑，避免编辑时误删原内容
         function editItem(type, id) {
-            const activePage = document.querySelector('.page.active');
-            if (!activePage || activePage.id !== 'editor') {
-                startContentEdit(type, id);
-                return;
-            }
-
-            const items = loadFromLocalStorage(type);
-            const item = items.find(i => i.id === id);
-
-            if (!item) return;
-
-            closeContentDetail();
-
-            if (type === 'notes') {
-                switchEditorTab('note');
-                document.getElementById('noteTitle').value = item.title || '';
-                document.getElementById('noteContent').value = item.content || '';
-                document.getElementById('noteLink').value = item.link || '';
-                setSelectedCategory('note', item.category || 'default');
-                fillTags('noteTagsContainer', 'noteTagInput', item.tags || []);
-                deleteItem(type, id, false);
-            } else if (type === 'moments') {
-                switchEditorTab('moment');
-                document.getElementById('momentTitle').value = item.title || '';
-                document.getElementById('momentContent').value = item.content || '';
-                document.getElementById('momentLink').value = item.link || '';
-                fillTags('momentTagsContainer', 'momentTagInput', item.tags || []);
-                deleteItem(type, id, false);
-            } else if (type === 'projects') {
-                switchEditorTab('project');
-                document.getElementById('projectName').value = item.name || '';
-                document.getElementById('projectDesc').value = item.description || '';
-                document.getElementById('projectLink').value = item.link || '';
-                setSelectedCategory('project', item.status || 'default');
-                const techTags = (item.tech || '').split(',').map(t => t.trim()).filter(Boolean);
-                fillTags('projectTagsContainer', 'projectTagInput', techTags);
-                deleteItem(type, id, false);
-            } else if (type === 'tools') {
-                switchEditorTab('tool');
-                document.getElementById('toolName').value = item.name || '';
-                document.getElementById('toolDesc').value = item.description || '';
-                document.getElementById('toolLink').value = item.link || '';
-                setSelectedCategory('tool', item.category || 'default');
-                fillTags('toolTagsContainer', 'toolTagInput', item.tags || []);
-                deleteItem(type, id, false);
-            }
+            startContentEdit(type, id);
         }
 
         // 清空并回填标签
